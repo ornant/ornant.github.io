@@ -9,10 +9,9 @@
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-{{ if .IsHome }}<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800&display=swap" rel="stylesheet">
-{{ else }}<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;800&family=Geist:wght@400;600;700&display=swap" rel="stylesheet">
+{{ block "fonts" . }}<link href="https://fonts.googleapis.com/css2?family=Geist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 {{ end }}<link rel="stylesheet" href="/css/site.css?v={{ partial "version.html" "static/css/site.css" }}">
-{{ $noop := .WordCount }}{{ if .Store.Get "hasMath" }}<link rel="stylesheet" href="/katex/katex.min.css?v={{ partial "version.html" "static/katex/katex.min.css" }}">
+{{ block "head" . }}{{ end }}{{ $noop := .WordCount }}{{ if .Store.Get "hasMath" }}<link rel="stylesheet" href="/katex/katex.min.css?v={{ partial "version.html" "static/katex/katex.min.css" }}">
 {{ end }}<style>
 {{ block "style" . }}{{ end }}
 </style>
@@ -23,12 +22,12 @@
 {{ end }}<div class="glow"></div>
 <div class="grain" id="grain"></div>
 {{ block "main" . }}{{ end }}
-<footer class="end">
-<div class="row"><span class="cap">accelerate</span><span class="cap">© 2026</span></div>
-<div class="fit" data-fit="ONWARD"></div>
-<div class="pad"></div>
+{{ if .IsHome }}<footer class="end">
+<div class="sky" id="sky"><div class="sky-label cap"><span id="sky-label">60.1699° N · 24.9384° E</span></div></div>
 </footer>
-{{ block "scripts" . }}<script src="/js/site.js?v={{ partial "version.html" "static/js/site.js" }}"></script>{{ end }}
+<script src="/js/skyline.js?v={{ partial "version.html" "static/js/skyline.js" }}"></script>
+{{ end }}<script src="/js/site.js?v={{ partial "version.html" "static/js/site.js" }}"></script>
+{{ block "scripts" . }}{{ end }}
 {{ if .HasShortcode "sketch" }}<script type="module" src="/js/sketch.js?v={{ partial "version.html" "static/js/sketch.js" }}"></script>
 {{ end }}</body>
 </html>

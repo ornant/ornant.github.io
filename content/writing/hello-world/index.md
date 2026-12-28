@@ -170,7 +170,7 @@ SVG, written straight into the post. Draw at 764 wide so one unit is one pixel o
 Give text sizes in `em`: 1em is 15px on a desktop and grows on small screens, so labels stay readable on phones. `font-size="1.2em"` suits labels and `.7em` subscripts. For labels that match the equations, use `font-family="KaTeX_Math"` with `font-style="italic"`, and `shape-rendering="crispEdges"` on 1px grid lines, at half-pixel positions like `x="114.5"`, so they land exactly on pixels. The graph and the two-source diagram above are full examples, and so is this one:
 
 <figure class="sketch">
-<svg viewBox="0 0 764 73" role="img" aria-label="A post in Markdown goes through Hugo to become an HTML page" font-family="Inter Tight, system-ui, sans-serif" fill="none" stroke="#f5f5f4">
+<svg viewBox="0 0 764 73" role="img" aria-label="A post in Markdown goes through Hugo to become an HTML page" font-family="-apple-system, BlinkMacSystemFont, SF Pro Text, SF Pro Display, Geist, ui-sans-serif, system-ui, sans-serif" fill="none" stroke="#f5f5f4">
 <rect x="2.5" y="1.5" width="179" height="70" rx="3" stroke-opacity=".5"/>
 <rect x="292.5" y="1.5" width="179" height="70" rx="3" stroke="#9b7861"/>
 <rect x="582.5" y="1.5" width="179" height="70" rx="3" stroke-opacity=".5"/>
