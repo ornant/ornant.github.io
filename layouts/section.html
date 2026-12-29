@@ -1,4 +1,4 @@
-{{ define "title" }}Writing — Oiva Rantala{{ end }}
+{{ define "title" }}Catalog — Oiva Rantala{{ end }}
 {{ define "head" }}{{ with .Pages.ByDate.Reverse }}{{ $p := index . 0 }}{{ with $p.Params.image }}{{ $src := . }}{{ with $p.Resources.Get . }}{{ $src = printf "%s?v=%s" .RelPermalink (substr (md5 .Content) 0 8) }}{{ end }}<link rel="preload" as="image" href="{{ $src }}" fetchpriority="high">
 {{ end }}{{ end }}{{ end }}
 
@@ -28,7 +28,7 @@
 {{ $posts := .Pages.ByDate.Reverse }}
 <main class="wrap">
 <nav class="top"><a class="cap" href="/">← oiva rantala</a><span class="cap" id="hki-time">00:00:00</span></nav>
-<header class="head"><h1>Writing</h1><span class="cap" id="count">{{ printf "%02d" (len $posts) }}</span></header>
+<header class="head"><h1>Catalog</h1><span class="cap" id="count">{{ printf "%02d" (len $posts) }}</span></header>
 <div class="rule"></div>
 <div class="posts">
 {{ range $i, $p := $posts }}

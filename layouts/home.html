@@ -1,5 +1,5 @@
-{{ define "head" }}<link rel="prefetch" href="/writing/">
-{{- range $p := first 3 (where site.RegularPages "Section" "writing").ByDate.Reverse }}{{ with $p.Params.image }}{{ $src := . }}{{ with $p.Resources.Get . }}{{ $src = printf "%s?v=%s" .RelPermalink (substr (md5 .Content) 0 8) }}{{ end }}<link rel="prefetch" as="image" href="{{ $src }}">
+{{ define "head" }}<link rel="prefetch" href="/catalog/">
+{{- range $p := first 3 (where site.RegularPages "Section" "catalog").ByDate.Reverse }}{{ with $p.Params.image }}{{ $src := . }}{{ with $p.Resources.Get . }}{{ $src = printf "%s?v=%s" .RelPermalink (substr (md5 .Content) 0 8) }}{{ end }}<link rel="prefetch" as="image" href="{{ $src }}">
 {{- end }}{{ end }}
 {{ end }}
 {{ define "style" }}
@@ -10,13 +10,16 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 .hero{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:center;padding:56px 0 32px}
 .main{display:flex;justify-content:center;padding:0 32px}
 .col{width:100%;max-width:764px}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.head h1{margin:0;font-size:clamp(30px,4.6vw,46px);font-weight:300;line-height:1.06;letter-spacing:.03em;word-spacing:.08em;color:rgba(245,245,244,.94)}
-.bio{margin:22px 0 0;max-width:610px;font-size:clamp(16px,2vw,18px);font-weight:400;line-height:1.62;text-wrap:pretty}
+.intro{display:grid;grid-template-columns:minmax(0,610px) 1fr;grid-template-rows:auto 1fr;column-gap:18px;align-items:start}
+.intro h1{grid-column:1;grid-row:1;margin:0;font-size:clamp(26px,4.6vw,46px);font-weight:300;line-height:1.06;letter-spacing:.03em;word-spacing:.08em;color:rgba(245,245,244,.94)}
+.intro .clock{grid-column:2;grid-row:1;justify-self:end;align-self:start;margin-top:8px}
+.bio{grid-column:1;grid-row:2;margin:22px 0 32px;max-width:610px;font-size:clamp(16px,2vw,18px);font-weight:400;line-height:1.62;text-wrap:pretty}
 .bio span{opacity:.84;transition:opacity .3s ease-out;cursor:default}
 .bio.h span{opacity:.36}
 .bio.h span.on{opacity:1}
-.col .rule{margin:32px 0 22px}
+.portrait-wrap{grid-column:2;grid-row:2;justify-self:end;align-self:end;width:140px;margin:-14px 0 0;display:flex;align-items:flex-end;justify-content:center}
+.portrait{display:block;width:100%;height:auto;filter:sepia(.07) contrast(1.03) brightness(.96);pointer-events:none;user-select:none}
+.col .rule{margin:0 0 22px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 32px}
 .links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:16px}
 .links a{position:relative;color:rgba(245,245,244,.82);border-bottom:1px solid rgba(245,245,244,.28);padding-bottom:2px}
@@ -42,7 +45,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 .sky-label{position:absolute;left:max(14px,1.67%);bottom:calc(30% + 70px)}
 .sky-label span{display:inline-block;animation:hkFade .3s ease-out}
 @media (max-width:820px){.sky-label{left:32px;bottom:calc(100% + 14px)}}
-@media (max-width:639px){.hero{padding:36px 0 44px}.bio{margin-top:18px}.col .rule{margin:26px 0 18px}.links{font-size:15px;gap:10px 18px}.latest{font-size:15px}}
+@media (max-width:639px){.hero{padding:36px 0 44px}.intro{grid-template-columns:auto 1fr auto;column-gap:12px;align-items:center}.portrait-wrap{grid-column:1;grid-row:1;align-self:center;width:52px;margin:0}.portrait{-webkit-mask-image:linear-gradient(to bottom,#000 90%,transparent 100%);mask-image:linear-gradient(to bottom,#000 90%,transparent 100%)}.intro h1{grid-column:2;grid-row:1;align-self:center;font-size:clamp(24px,6.8vw,32px)}.intro .clock{grid-column:3;grid-row:1;align-self:center;margin-top:0}.bio{grid-column:1 / -1;grid-row:2;margin:18px 0 26px;max-width:none}.col .rule{margin:0 0 18px}.links{font-size:15px;gap:10px 18px}.latest{font-size:15px}}
 @media (max-width:479px){.main{padding:0 20px}.sky-label{left:20px}}
 {{ end }}
 
@@ -50,12 +53,16 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 <div class="hero">
 <div class="main">
 <div class="col">
-<header class="head"><h1>Oiva Rantala</h1><span class="cap" id="hki-time">00:00:00</span></header>
+<div class="intro">
+<h1>Oiva Rantala</h1>
+<span class="cap clock" id="hki-time">00:00:00</span>
 <p class="bio" id="bio"><span>Math & CS @ uni of Helsinki.</span> <span>Lead Quantitative developer @ Skinsauna.</span> <span>Passionate about systems, markets and research.</span> <span>I care about beautiful things and their details.</span></p>
+<div class="portrait-wrap"><img class="portrait" src="/assets/oiva.webp?v={{ partial "version.html" "static/assets/oiva.webp" }}" alt="Oiva Rantala" width="440" height="447" fetchpriority="high" decoding="sync"></div>
+</div>
 <div class="rule"></div>
 <div class="foot">
-<nav class="links"><a href="/writing/">writing</a><a href="#cv">cv</a><span class="sep" aria-hidden="true"></span><a class="logo logo-gr" href="https://www.goodreads.com/oivaa" aria-label="Goodreads"><img src="/assets/logos/goodreads.png" alt="Goodreads"></a><a class="logo" href="https://github.com/ornant" aria-label="GitHub"><img src="/assets/logos/github-white.svg" alt="GitHub"></a><a class="logo" href="https://www.linkedin.com/in/oivar/" aria-label="LinkedIn"><img src="/assets/logos/linkedin.png" alt="LinkedIn"></a></nav>
-{{ with (where site.RegularPages "Section" "writing").ByDate.Reverse }}{{ with index . 0 }}<a class="latest{{ if .Params.external }} ext{{ end }}" href="{{ .Params.external | default .RelPermalink }}"><span class="tag">latest</span><span>{{ .Title }}</span><span class="arrow" aria-hidden="true">{{ if .Params.external }}↗{{ else }}→{{ end }}</span></a>{{ end }}{{ end }}
+<nav class="links"><a href="/catalog/">catalog</a><a href="#cv">cv</a><span class="sep" aria-hidden="true"></span><a class="logo logo-gr" href="https://www.goodreads.com/oivaa" aria-label="Goodreads"><img src="/assets/logos/goodreads.png" alt="Goodreads"></a><a class="logo" href="https://github.com/ornant" aria-label="GitHub"><img src="/assets/logos/github-white.svg" alt="GitHub"></a><a class="logo" href="https://www.linkedin.com/in/oivar/" aria-label="LinkedIn"><img src="/assets/logos/linkedin.png" alt="LinkedIn"></a></nav>
+{{ with (where site.RegularPages "Section" "catalog").ByDate.Reverse }}{{ with index . 0 }}<a class="latest{{ if .Params.external }} ext{{ end }}" href="{{ .Params.external | default .RelPermalink }}"><span class="tag">latest</span><span>{{ .Title }}</span><span class="arrow" aria-hidden="true">{{ if .Params.external }}↗{{ else }}→{{ end }}</span></a>{{ end }}{{ end }}
 </div>
 </div>
 </div>
@@ -72,7 +79,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
     const w = document.querySelector('link[rel="prefetch"]:not([as])');
     if (w) fetch(w.href, { priority: 'low' }).catch(() => {});
   };
-  const wLink = document.querySelector('.links a[href$="/writing/"]');
+  const wLink = document.querySelector('.links a[href$="/catalog/"]');
   if (wLink) {
     wLink.addEventListener('pointerenter', warm, { once: true, passive: true });
     wLink.addEventListener('touchstart', warm, { once: true, passive: true });

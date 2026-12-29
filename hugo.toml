@@ -4,14 +4,14 @@ languageCode = "en"
 title = "Oiva Rantala"
 disableHugoGeneratorInject = true
 
-# Only the homepage, /writing/ and the posts (plus sitemap.xml).
+# Only the homepage, /catalog/ and the posts (plus sitemap.xml).
 disableKinds = ["taxonomy", "term", "rss", "404"]
 
 # Root-relative links like /css/site.css also work when the site lives in a
 # subfolder (username.github.io/personalsite/).
 canonifyURLs = true
 
-# Every post in content/writing is published: no drafts, and dates are labels, not schedules.
+# Every post in content/catalog is published: no drafts, and dates are labels, not schedules.
 buildDrafts = true
 buildFuture = true
 

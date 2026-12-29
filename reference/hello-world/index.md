@@ -97,10 +97,10 @@ Everything above, and how to write it.
 
 ### A new post
 
-A post is a folder in `content/writing/`. The folder name becomes the URL, `/writing/my-post/`.
+A post is a folder in `content/catalog/`. The folder name becomes the URL, `/catalog/my-post/`.
 
 ```text
-content/writing/my-post/
+content/catalog/my-post/
   index.md        the post
   cover.jpg       1528×528 or larger, cropped to 764×264
   waves.js        sketches, if any

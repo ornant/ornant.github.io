@@ -57,7 +57,7 @@ h1{font-size:clamp(28px,4.2vw,38px);font-weight:300;line-height:1.08;letter-spac
 
 {{ define "main" }}
 <main class="wrap">
-<nav class="top"><a class="cap" href="/writing/">← writing</a><span class="cap" id="hki-time">00:00:00</span></nav>
+<nav class="top"><a class="cap" href="/catalog/">← catalog</a><span class="cap" id="hki-time">00:00:00</span></nav>
 <div class="meta"><span class="cap">{{ .Date | time.Format "January 2006" | lower }}</span><span class="cap">{{ .Params.tag }}</span></div>
 <h1>{{ .Title }}</h1>
 {{ with .Params.image }}{{ $src := . }}{{ with $.Resources.Get . }}{{ $src = printf "%s?v=%s" .RelPermalink (substr (md5 .Content) 0 8) }}{{ end }}<img class="hero-img" src="{{ $src }}" alt="{{ $.Params.alt }}" fetchpriority="high" decoding="async">{{ end }}
@@ -66,6 +66,6 @@ h1{font-size:clamp(28px,4.2vw,38px);font-weight:300;line-height:1.08;letter-spac
 {{ .Content }}
 </article>
 <div class="rule"></div>
-<nav class="back"><a class="cap" href="/writing/">← all writing</a><a class="cap" href="/">oiva rantala</a></nav>
+<nav class="back"><a class="cap" href="/catalog/">← all catalog</a><a class="cap" href="/">oiva rantala</a></nav>
 </main>
 {{ end }}
