@@ -1,11 +1,11 @@
 {{ define "title" }}Writing — Oiva Rantala{{ end }}
 
 {{ define "style" }}
-.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:56px}
-.head h1{margin:0;font-size:clamp(34px,4.8vw,44px);font-weight:300;line-height:1.08;letter-spacing:.03em;color:rgba(245,245,244,.94)}
-.wrap .rule{margin:26px 0 48px}
-.posts{display:flex;flex-direction:column;gap:56px}
-.post{display:flex;flex-direction:column;gap:14px;transition:opacity .3s ease-out}
+.head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:36px}
+.head h1{margin:0;font-size:clamp(28px,4vw,36px);font-weight:300;line-height:1.08;letter-spacing:.03em;color:rgba(245,245,244,.94)}
+.wrap .rule{margin:20px 0 36px}
+.posts{display:flex;flex-direction:column;gap:44px}
+.post{display:flex;flex-direction:column;gap:12px;transition:opacity .3s ease-out}
 .posts .post:hover{opacity:1}
 .posts:has(.post:hover) .post:not(:hover){opacity:.42}
 .post-media{overflow:hidden;border-radius:4px;border:1px solid rgba(245,245,244,.08)}
@@ -13,12 +13,13 @@
 .post:hover img{transform:scale(1.015);filter:brightness(1.05)}
 .meta{display:flex;justify-content:space-between;gap:16px;margin-top:2px}
 .post-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.post h2{margin:0;font-size:28px;font-weight:300;line-height:1.25;letter-spacing:.02em;color:rgba(245,245,244,.92);text-wrap:pretty;transition:color .2s}
+.post h2{margin:0;font-size:22px;font-weight:300;line-height:1.25;letter-spacing:.02em;color:rgba(245,245,244,.92);text-wrap:pretty;transition:color .2s}
 .post:hover h2{color:#fff}
-.post .arrow{font-size:20px;line-height:1;opacity:.45;transition:transform .25s ease-out,opacity .25s}
+.post .arrow{font-size:17px;line-height:1;opacity:.45;transition:transform .25s ease-out,opacity .25s}
 .post:hover .arrow{opacity:.95;transform:translateX(4px)}
-.post p{margin:0;max-width:62ch;font-size:17px;line-height:1.55;opacity:.7;text-wrap:pretty}
-@media (max-width:640px){.head{margin-top:40px}.wrap .rule{margin:20px 0 36px}.post h2{font-size:22px}.post p{font-size:15px}}
+.post.ext:hover .arrow{transform:translate(3px,-3px)}
+.post p{margin:0;max-width:62ch;font-size:16px;line-height:1.58;opacity:.7;text-wrap:pretty}
+@media (max-width:640px){.head{margin-top:28px}.wrap .rule{margin:16px 0 28px}.post h2{font-size:19px}.post p{font-size:15px}}
 {{ end }}
 
 {{ define "main" }}
@@ -29,10 +30,10 @@
 <div class="rule"></div>
 <div class="posts">
 {{ range $i, $p := $posts }}
-<a class="post" href="{{ .RelPermalink }}">
+<a class="post{{ if .Params.external }} ext{{ end }}" href="{{ .Params.external | default .RelPermalink }}">
 {{ with .Params.image }}{{ $src := . }}{{ with $p.Resources.Get . }}{{ $src = printf "%s?v=%s" .RelPermalink (substr (md5 .Content) 0 8) }}{{ end }}<div class="post-media"><img src="{{ $src }}" alt="{{ $p.Params.alt }}"{{ if $i }} loading="lazy"{{ end }}></div>{{ end }}
 <div class="meta"><span class="cap">{{ .Date | time.Format "January 2006" | lower }}</span><span class="cap">{{ .Params.tag }}</span></div>
-<div class="post-head"><h2>{{ .Title }}</h2><span class="arrow" aria-hidden="true">→</span></div>
+<div class="post-head"><h2>{{ .Title }}</h2><span class="arrow" aria-hidden="true">{{ if .Params.external }}↗{{ else }}→{{ end }}</span></div>
 {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
 </a>
 {{ end }}

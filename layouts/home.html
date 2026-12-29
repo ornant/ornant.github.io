@@ -7,21 +7,27 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .main{display:flex;justify-content:center;padding:0 32px}
 .col{width:100%;max-width:764px}
 .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px}
-.head h1{margin:0;font-size:clamp(34px,5vw,50px);font-weight:300;line-height:1.06;letter-spacing:.03em;word-spacing:.08em;color:rgba(245,245,244,.94)}
-.bio{margin:22px 0 0;max-width:630px;font-size:clamp(16px,2.1vw,19px);font-weight:400;line-height:1.58;text-wrap:pretty}
+.head h1{margin:0;font-size:clamp(32px,4.6vw,46px);font-weight:300;line-height:1.06;letter-spacing:.03em;word-spacing:.08em;color:rgba(245,245,244,.94)}
+.bio{margin:22px 0 0;max-width:610px;font-size:clamp(16px,2vw,18px);font-weight:400;line-height:1.62;text-wrap:pretty}
 .bio span{opacity:.84;transition:opacity .3s ease-out;cursor:default}
 .bio.h span{opacity:.36}
 .bio.h span.on{opacity:1}
 .col .rule{margin:32px 0 22px}
-.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:18px 32px}
-.links{display:flex;flex-wrap:wrap;align-items:baseline;gap:12px 24px;font-size:16px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 32px}
+.links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 20px;font-size:16px}
 .links a{position:relative;color:rgba(245,245,244,.82);border-bottom:1px solid rgba(245,245,244,.28);padding-bottom:2px}
 .links a:hover{color:#fff;border-color:rgba(245,245,244,.85)}
-.latest{position:relative;display:inline-flex;align-items:baseline;gap:10px;font-size:15px;color:rgba(245,245,244,.78)}
-.latest .tag{font-size:12px;letter-spacing:.14em;opacity:.52;text-transform:lowercase}
+.links .sep{width:1px;height:14px;background:rgba(245,245,244,.2)}
+.links a.logo{display:inline-flex;align-items:center;border-bottom:0;padding-bottom:0;opacity:.84;transition:opacity .2s,transform .2s ease-out}
+.links a.logo:hover{opacity:1;transform:translateY(-1px)}
+.links a.logo img{display:block;height:18px;width:auto}
+.links a.logo-gr img{height:17px;filter:brightness(0) invert(1);transform:translateY(1.5px)}
+.latest{position:relative;display:inline-flex;align-items:baseline;gap:10px;font-size:16px;color:rgba(245,245,244,.78)}
+.latest .tag{font-size:14px;letter-spacing:.10em;opacity:.58;text-transform:lowercase}
 .latest .arrow{display:inline-block;opacity:.6;transition:transform .2s ease-out,opacity .2s}
 .latest:hover{color:#fff}
 .latest:hover .arrow{opacity:1;transform:translateX(3px)}
+.latest.ext:hover .arrow{transform:translate(2px,-2px)}
 .links a::after,.latest::after{content:'';position:absolute;inset:-10px -4px} /* bigger tap area, same look */
 .end{position:relative;z-index:3;width:100%;padding:0}
 .sky{position:relative;width:100%;aspect-ratio:1800/360;min-height:150px}
@@ -31,7 +37,7 @@ body{display:flex;flex-direction:column;min-height:100vh}
 .sky.h .b.on{opacity:1}
 .sky-label{position:absolute;left:max(14px,1.67%);bottom:calc(30% + 70px)}
 .sky-label span{display:inline-block;animation:hkFade .3s ease-out}
-@media (max-width:639px){.hero{padding:36px 0 24px}.bio{margin-top:18px}.col .rule{margin:26px 0 18px}.links{font-size:15px;gap:10px 20px}.latest{font-size:14px}}
+@media (max-width:639px){.hero{padding:36px 0 24px}.bio{margin-top:18px}.col .rule{margin:26px 0 18px}.links{font-size:15px;gap:10px 20px}.latest{font-size:15px}}
 @media (max-width:479px){.main{padding:0 16px}}
 {{ end }}
 
@@ -40,11 +46,11 @@ body{display:flex;flex-direction:column;min-height:100vh}
 <div class="main">
 <div class="col">
 <header class="head"><h1>Oiva Rantala</h1><span class="cap" id="hki-time">00:00:00</span></header>
-<p class="bio" id="bio"><span>Math & CS @ uni of Helsinki.</span> <span>Quantitative developer @ Skinsauna.</span> <span>Passionate about systems, markets and design.</span> <span>I care about beautiful things and their details.</span></p>
+<p class="bio" id="bio"><span>Math & CS @ uni of Helsinki.</span> <span>Lead Quantitative developer @ Skinsauna.</span> <span>Passionate about systems, markets and research.</span> <span>I care about beautiful things and their details.</span></p>
 <div class="rule"></div>
 <div class="foot">
-<nav class="links"><a href="/writing/">writing</a><a href="https://www.goodreads.com/oivaa">books</a><a href="https://github.com/ornant">github</a><a href="/cv/">cv</a><a href="https://www.linkedin.com/in/oivar/">linkedin</a></nav>
-{{ with (where site.RegularPages "Section" "writing").ByDate.Reverse }}{{ with index . 0 }}<a class="latest" href="{{ .RelPermalink }}"><span class="tag">latest</span><span>{{ .Title }}</span><span class="arrow" aria-hidden="true">→</span></a>{{ end }}{{ end }}
+<nav class="links"><a href="/writing/">writing</a><a href="#cv">cv</a><span class="sep" aria-hidden="true"></span><a class="logo logo-gr" href="https://www.goodreads.com/oivaa" aria-label="Goodreads"><img src="/assets/logos/goodreads.png" alt="Goodreads"></a><a class="logo" href="https://github.com/ornant" aria-label="GitHub"><img src="/assets/logos/github-white.svg" alt="GitHub"></a><a class="logo" href="https://www.linkedin.com/in/oivar/" aria-label="LinkedIn"><img src="/assets/logos/linkedin.png" alt="LinkedIn"></a></nav>
+{{ with (where site.RegularPages "Section" "writing").ByDate.Reverse }}{{ with index . 0 }}<a class="latest{{ if .Params.external }} ext{{ end }}" href="{{ .Params.external | default .RelPermalink }}"><span class="tag">latest</span><span>{{ .Title }}</span><span class="arrow" aria-hidden="true">{{ if .Params.external }}↗{{ else }}→{{ end }}</span></a>{{ end }}{{ end }}
 </div>
 </div>
 </div>
