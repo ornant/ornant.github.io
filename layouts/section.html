@@ -1,4 +1,6 @@
 {{ define "title" }}Writing — Oiva Rantala{{ end }}
+{{ define "head" }}{{ with .Pages.ByDate.Reverse }}{{ $p := index . 0 }}{{ with $p.Params.image }}{{ $src := . }}{{ with $p.Resources.Get . }}{{ $src = printf "%s?v=%s" .RelPermalink (substr (md5 .Content) 0 8) }}{{ end }}<link rel="preload" as="image" href="{{ $src }}" fetchpriority="high">
+{{ end }}{{ end }}{{ end }}
 
 {{ define "style" }}
 .head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-top:36px}
@@ -8,7 +10,7 @@
 .post{display:flex;flex-direction:column;gap:12px;transition:opacity .3s ease-out}
 .posts .post:hover{opacity:1}
 .posts:has(.post:hover) .post:not(:hover){opacity:.42}
-.post-media{overflow:hidden;border-radius:4px;border:1px solid rgba(245,245,244,.08)}
+.post-media{overflow:hidden;border-radius:4px;border:1px solid rgba(245,245,244,.08);background:#2a2220}
 .post img{display:block;width:100%;aspect-ratio:764/264;object-fit:cover;transition:transform .45s cubic-bezier(.22,1,.36,1),filter .3s ease-out}
 .post:hover img{transform:scale(1.015);filter:brightness(1.05)}
 .meta{display:flex;justify-content:space-between;gap:16px;margin-top:2px}
@@ -31,7 +33,7 @@
 <div class="posts">
 {{ range $i, $p := $posts }}
 <a class="post{{ if .Params.external }} ext{{ end }}" href="{{ .Params.external | default .RelPermalink }}">
-{{ with .Params.image }}{{ $src := . }}{{ with $p.Resources.Get . }}{{ $src = printf "%s?v=%s" .RelPermalink (substr (md5 .Content) 0 8) }}{{ end }}<div class="post-media"><img src="{{ $src }}" alt="{{ $p.Params.alt }}"{{ if $i }} loading="lazy"{{ end }}></div>{{ end }}
+{{ with .Params.image }}{{ $src := . }}{{ $w := 1528 }}{{ $h := 528 }}{{ with $p.Resources.Get . }}{{ $src = printf "%s?v=%s" .RelPermalink (substr (md5 .Content) 0 8) }}{{ $w = .Width }}{{ $h = .Height }}{{ end }}<div class="post-media"><img src="{{ $src }}" alt="{{ $p.Params.alt }}" width="{{ $w }}" height="{{ $h }}"{{ if $i }} loading="lazy" decoding="async"{{ else }} fetchpriority="high" decoding="sync"{{ end }}></div>{{ end }}
 <div class="meta"><span class="cap">{{ .Date | time.Format "January 2006" | lower }}</span><span class="cap">{{ .Params.tag }}</span></div>
 <div class="post-head"><h2>{{ .Title }}</h2><span class="arrow" aria-hidden="true">{{ if .Params.external }}↗{{ else }}→{{ end }}</span></div>
 {{ with .Params.description }}<p>{{ . }}</p>{{ end }}

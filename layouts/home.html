@@ -1,3 +1,7 @@
+{{ define "head" }}<link rel="prefetch" href="/writing/">
+{{- range $p := first 3 (where site.RegularPages "Section" "writing").ByDate.Reverse }}{{ with $p.Params.image }}{{ $src := . }}{{ with $p.Resources.Get . }}{{ $src = printf "%s?v=%s" .RelPermalink (substr (md5 .Content) 0 8) }}{{ end }}<link rel="prefetch" as="image" href="{{ $src }}">
+{{- end }}{{ end }}
+{{ end }}
 {{ define "style" }}
 @keyframes hkFade{from{opacity:0}to{opacity:1}}
 body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
@@ -60,6 +64,20 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100svh}
 
 {{ define "scripts" }}<script>
 (function(){
+  let warmed = false;
+  const warm = () => {
+    if (warmed) return;
+    warmed = true;
+    document.querySelectorAll('link[rel="prefetch"][as="image"]').forEach(l => { new Image().src = l.href; });
+    const w = document.querySelector('link[rel="prefetch"]:not([as])');
+    if (w) fetch(w.href, { priority: 'low' }).catch(() => {});
+  };
+  const wLink = document.querySelector('.links a[href$="/writing/"]');
+  if (wLink) {
+    wLink.addEventListener('pointerenter', warm, { once: true, passive: true });
+    wLink.addEventListener('touchstart', warm, { once: true, passive: true });
+  }
+  addEventListener('load', () => setTimeout(warm, 300), { once: true });
   const bio = document.getElementById('bio');
   if (!bio || !matchMedia('(hover: hover)').matches) return;
   [...bio.children].forEach(s => {
