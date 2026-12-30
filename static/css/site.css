@@ -4,7 +4,7 @@ html,body{margin:0;padding:0;min-height:100%;background:#413734;color:#f5f5f4}
 *,*::before,*::after{box-sizing:border-box}
 body{font-family:var(--font);-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 a{color:#f5f5f4;text-decoration:none;transition:opacity .2s,color .2s,border-color .2s}
-.glow{position:fixed;inset:0;pointer-events:none;background:radial-gradient(120% 160% at 120% 50%,oklch(0.60 0.055 55 / 0.52) 0%,oklch(0.60 0.052 55 / 0.38) 30%,oklch(0.60 0.05 55 / 0.17) 60%,transparent 100%),linear-gradient(to right,oklch(0.16 0.012 30 / 0.28) 0%,oklch(0.16 0.012 30 / 0.12) 40%,transparent 75%)}
+.glow{position:fixed;top:0;left:0;right:0;height:100vh;height:100lvh;pointer-events:none;background:radial-gradient(120% 160% at 120% 50%,oklch(0.60 0.055 55 / 0.52) 0%,oklch(0.60 0.052 55 / 0.38) 30%,oklch(0.60 0.05 55 / 0.17) 60%,transparent 100%),linear-gradient(to right,oklch(0.16 0.012 30 / 0.28) 0%,oklch(0.16 0.012 30 / 0.12) 40%,transparent 75%)}
 .cap{font-size:14px;letter-spacing:.10em;opacity:.62;font-variant-numeric:tabular-nums;white-space:nowrap}
 .rule{height:1px;background:rgba(245,245,244,.16)}
 
