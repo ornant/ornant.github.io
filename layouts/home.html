@@ -10,14 +10,14 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
 .hero{position:relative;z-index:3;flex:1;display:flex;flex-direction:column;justify-content:center;padding:56px 0 32px}
 .main{display:flex;justify-content:center;padding:0 32px}
 .col{width:100%;max-width:764px}
-.intro{display:grid;grid-template-columns:minmax(0,610px) 1fr;grid-template-rows:auto 1fr;column-gap:18px;align-items:start}
+.intro{display:grid;grid-template-columns:minmax(0,610px) 1fr;grid-template-rows:auto 1fr;column-gap:14px;align-items:start}
 .intro h1{grid-column:1;grid-row:1;margin:0;font-size:clamp(26px,4.6vw,46px);font-weight:300;line-height:1.06;letter-spacing:.03em;word-spacing:.08em;color:rgba(245,245,244,.94)}
 .intro .clock{grid-column:2;grid-row:1;justify-self:end;align-self:center;margin-top:2px}
 .bio{grid-column:1;grid-row:2;margin:22px 0 32px;max-width:610px;font-size:clamp(16px,2vw,18px);font-weight:400;line-height:1.62;text-wrap:pretty}
 .bio span{opacity:.84;transition:opacity .3s ease-out;cursor:default}
 .bio.h span{opacity:.36}
 .bio.h span.on{opacity:1}
-.portrait-wrap{grid-column:2;grid-row:2;justify-self:end;align-self:end;width:126px;margin:0;display:flex;align-items:flex-end;justify-content:center}
+.portrait-wrap{grid-column:2;grid-row:2;justify-self:end;align-self:end;width:126px;margin:0 14px 0 0;display:flex;align-items:flex-end;justify-content:center}
 .portrait{display:block;width:100%;height:auto;filter:sepia(.07) contrast(1.03) brightness(.96);pointer-events:none;user-select:none}
 .col .rule{margin:0 0 22px}
 .foot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:18px 32px}
@@ -51,7 +51,7 @@ body{display:flex;flex-direction:column;min-height:100vh;min-height:100dvh}
   .intro{display:contents}
   .intro .clock{grid-column:1;grid-row:1;justify-self:start;align-self:end;margin:0 0 6px}
   .intro h1{grid-column:1;grid-row:2;align-self:end;margin:0 0 14px;font-size:clamp(28px,8vw,34px)}
-  .portrait-wrap{grid-column:2;grid-row:1 / 3;justify-self:end;align-self:end;width:104px;margin:0}
+  .portrait-wrap{grid-column:2;grid-row:1 / 3;justify-self:end;align-self:end;width:104px;margin:0 10px 0 0}
   .col .rule{grid-column:1 / -1;grid-row:3;margin:0 0 20px}
   .bio{grid-column:1 / -1;grid-row:4;margin:0 0 24px;max-width:none}
   .foot{grid-column:1 / -1;grid-row:5}
